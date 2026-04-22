@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maharashtra Forts Explorer | महाराष्ट्र किल्ले</title>
+    <meta name="description" content="Explore 50 historic Maharashtra forts. Learn history, take quizzes. Multilingual English & Marathi support.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <a href="#" class="logo" id="navLogo" data-en="🏰 MH Forts" data-mr="🏰 MH किल्ले">🏰 MH Forts</a>
+        <nav>
+            <ul>
+                <li><a id="navHome" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a></li>
+
+                <!-- Page-wide audio speak button -->
+                <li>
+                    <button id="speakPageBtn" class="icon-btn" title="Read entire page aloud / संपूर्ण पृष्ठ वाचा" style="font-size:1.4rem; color:var(--accent);">🔊</button>
+                </li>
+
+                <!-- Language Toggle -->
+                <li>
+                    <button id="langToggleBtn" class="lang-btn" title="Switch Language / भाषा बदला">
+                        <span id="langLabel">EN | मरा</span>
+                    </button>
+                </li>
+
+                <li id="navUserArea">
+                    <a id="navLoginBtn" class="btn btn-outline"
+                       style="padding:0.5rem 1.5rem;color:#fff;border-color:var(--accent);"
+                       data-en="Login to Quiz" data-mr="क्विझसाठी लॉगिन">Login to Quiz</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- ═══ VIEW 1: HOME ═══ -->
+    <div id="homeView" class="view-section active">
+        <section class="hero">
+            <div class="hero-title-row">
+                <h1 id="heroTitle"
+                    data-en="Where Every Stone Tells a Story of Valor"
+                    data-mr="जिथे प्रत्येक दगड शौर्याची गाथा सांगतो">
+                    Where Every Stone Tells a Story of Valor
+                </h1>
+                <button id="speakHeroBtn" class="icon-btn hero-speak-btn"
+                        title="Listen / ऐका">🔊</button>
+            </div>
+            <p id="heroSubtitle"
+               data-en="Journey through 50 legendary Maratha strongholds — discover their history, legends & test your knowledge with interactive quizzes!"
+               data-mr="५० ऐतिहासिक मराठा किल्ल्यांचा प्रवास करा — इतिहास, दंतकथा जाणून घ्या आणि परस्परसंवादी क्विझने तुमचे ज्ञान तपासा!">
+               Journey through 50 legendary Maratha strongholds — discover their history, legends &amp; test your knowledge with interactive quizzes!
+            </p>
+        </section>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input"
+                   placeholder="Search incredible forts...">
+            <button id="micBtn" class="mic-btn" title="Search by voice / आवाजाने शोधा">🎙️</button>
+            <div id="micStatus" class="mic-status"></div>
+        </div>
+
+        <section class="fort-grid" id="fortGrid"></section>
+    </div>
+
+    <!-- ═══ VIEW 2: LOGIN ═══ -->
+    <div id="loginView" class="view-section">
+        <div class="auth-box">
+            <div class="auth-icon">🏰</div>
+            <h2 id="loginTitle"
+                data-en="Welcome Explorer!"
+                data-mr="स्वागत आहे, संशोधक!">Welcome Explorer!</h2>
+            <p id="loginSubtitle"
+               data-en="Login to access fort quizzes and track your journey."
+               data-mr="किल्ल्यांच्या क्विझमध्ये प्रवेश करण्यासाठी लॉगिन करा."
+               style="margin-bottom:2rem;color:#666;">
+               Login to access fort quizzes and track your journey.
+            </p>
+            <input type="text" id="usernameInput" class="form-input"
+                   placeholder="Enter your username (e.g. ShivajiDurg)">
+            <input type="password" id="passwordInput" class="form-input"
+                   placeholder="Password (anything works)">
+            <button id="loginSubmitBtn" class="btn"
+                    style="width:100%;padding:1rem;font-size:1.2rem;"
+                    data-en="Start Exploring" data-mr="एक्सप्लोर सुरू करा">Start Exploring</button>
+            <p class="auth-tagline" data-en="Join thousands of history lovers exploring Maharashtra's glory." data-mr="महाराष्ट्राचे वैभव एक्सप्लोर करणाऱ्या हजारो इतिहासप्रेमींमध्ये सामील व्हा.">Join thousands of history lovers exploring Maharashtra's glory.</p>
+        </div>
+    </div>
+
+    <!-- ═══ VIEW 3: FORT DETAILS & QUIZ ═══ -->
+    <div id="detailsView" class="view-section">
+        <button id="backBtn" class="btn btn-outline" style="margin-bottom:2rem;"
+                data-en="← Back to Home" data-mr="← मुख्यपृष्ठावर परत">← Back to Home</button>
+        <div id="fortContent"></div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <p id="footerText"
+           data-en="© 2026 Maharashtra Forts Explorer — 50 Forts Collection"
+           data-mr="© २०२६ महाराष्ट्र किल्ले एक्सप्लोरर — ५० किल्ल्यांचा संग्रह">
+            © 2026 Maharashtra Forts Explorer — 50 Forts Collection
+        </p>
+        <p id="footerTagline"
+           data-en="Preserving the legacy of the Maratha Empire"
+           data-mr="मराठा साम्राज्याचा वारसा जपताना"
+           style="font-size:0.9rem; margin-top:0.5rem; opacity:0.7;">
+            Preserving the legacy of the Maratha Empire
+        </p>
+    </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
